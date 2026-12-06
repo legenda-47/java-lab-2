@@ -1,10 +1,15 @@
+import java.util.List;
+
 public class Employee {
     private final String name;
     private Department department;
 
     public Employee(String name, Department department) {
         this.name = name;
-        this.department = department;
+        if (department != null) {
+            this.department = department;
+            department.addEmployee(this);
+        }
     }
 
     public String getName() {
@@ -16,7 +21,24 @@ public class Employee {
     }
 
     public void setDepartment(Department department) {
+        if (this.department != null) {
+            this.department.removeEmployee(this);
+        }
         this.department = department;
+        if (department != null) {
+            department.addEmployee(this);
+        }
+    }
+
+    /**
+     * Задание 3: имея ссылку на сотрудника, вернуть список всех
+     * сотрудников его отдела.
+     */
+    public List<Employee> getColleagues() {
+        if (department == null) {
+            return List.of();
+        }
+        return department.getEmployees();
     }
 
     @Override

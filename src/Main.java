@@ -1,3 +1,4 @@
+import java.util.List;
 import java.util.Scanner;
 
 public class Main {
@@ -27,7 +28,7 @@ public class Main {
                     pause();
                     break;
                 case 4:
-                    demoCities();
+                    demoEmployeesColleagues();
                     pause();
                     break;
                 case 5:
@@ -57,7 +58,7 @@ public class Main {
         System.out.println("1. Задание 1.1 — Имена");
         System.out.println("2. Задание 1.2 — Время");
         System.out.println("3. Задание 2 — Сотрудники и отделы");
-        System.out.println("4. Задание 3 — Города");
+        System.out.println("4. Задание 3 — Список сотрудников отдела по ссылке на сотрудника");
         System.out.println("5. Задания 4–5 — Время: конструкторы и методы");
         System.out.println("6. Показать все задания");
         System.out.println("0. Выход");
@@ -67,7 +68,7 @@ public class Main {
         demoNames();
         demoTimeBasic(false);
         demoEmployees();
-        demoCities();
+        demoEmployeesColleagues();
         demoTimeExtended(false);
     }
 
@@ -86,13 +87,9 @@ public class Main {
     private static void demoTimeBasic(boolean askInput) {
         System.out.println("\n--- Задание 1.2. Время ---");
 
-        Time t1 = new Time(10);
-        Time t2 = new Time(10000);
-        Time t3 = new Time(100000);
-
-        System.out.println("10 секунд -> " + t1);
-        System.out.println("10000 секунд -> " + t2);
-        System.out.println("100000 секунд -> " + t3);
+        System.out.println("10 секунд -> " + new Time(10));
+        System.out.println("10000 секунд -> " + new Time(10000));
+        System.out.println("100000 секунд -> " + new Time(100000));
 
         if (askInput) {
             int seconds = readInt(
@@ -100,7 +97,6 @@ public class Main {
                     -1,
                     Integer.MAX_VALUE
             );
-
             if (seconds >= 0) {
                 System.out.println(seconds + " секунд -> " + new Time(seconds));
             }
@@ -124,43 +120,48 @@ public class Main {
         System.out.println(it);
     }
 
-    private static void demoCities() {
-        System.out.println("\n--- Задание 3. Города ---");
+    private static void demoEmployeesColleagues() {
+        System.out.println("\n--- Задание 3. Список сотрудников отдела через ссылку на сотрудника ---");
 
-        City a = new City("A");
-        City b = new City("B");
-        City c = new City("C");
-        City d = new City("D");
-        City e = new City("E");
-        City f = new City("F");
+        Department it = new Department("IT");
+        Department hr = new Department("HR");
 
-        a.addRoute(b, 5);
-        a.addRoute(f, 1);
+        Employee petrov = new Employee("Петров", it);
+        Employee kozlov = new Employee("Козлов", it);
+        Employee sidorov = new Employee("Сидоров", it);
+        Employee ivanova = new Employee("Иванова", hr);
 
-        f.addRoute(b, 1);
-        f.addRoute(e, 2);
+        it.setHead(kozlov);
+        hr.setHead(ivanova);
 
-        e.addRoute(d, 2);
-        d.addRoute(a, 6);
-        b.addRoute(c, 3);
-        c.addRoute(d, 4);
+        System.out.println("Список сотрудников отдела IT, полученный через Петрова:");
+        printEmployees(petrov.getColleagues());
 
-        System.out.println(a);
-        System.out.println(b);
-        System.out.println(c);
-        System.out.println(d);
-        System.out.println(e);
-        System.out.println(f);
+        System.out.println("Список сотрудников отдела IT, полученный через Козлова:");
+        printEmployees(kozlov.getColleagues());
+
+        System.out.println("Список сотрудников отдела IT, полученный через Сидорова:");
+        printEmployees(sidorov.getColleagues());
+
+        System.out.println("Список сотрудников отдела HR, полученный через Иванову:");
+        printEmployees(ivanova.getColleagues());
+    }
+
+    private static void printEmployees(List<Employee> employees) {
+        if (employees.isEmpty()) {
+            System.out.println("  (список пуст)");
+            return;
+        }
+        for (Employee e : employees) {
+            System.out.println("  " + e.getName());
+        }
     }
 
     private static void demoTimeExtended(boolean askInput) {
         System.out.println("\n--- Задания 4–5. Расширенное время ---");
 
-        Time bySeconds = new Time(10000);
-        Time byParts = new Time(2, 3, 5);
-
-        System.out.println("10000 секунд -> " + bySeconds);
-        System.out.println("2 часа 3 минуты 5 секунд -> " + byParts);
+        System.out.println("10000 секунд -> " + new Time(10000));
+        System.out.println("2 часа 3 минуты 5 секунд -> " + new Time(2, 3, 5));
 
         System.out.println("34056: часов = " + new Time(34056).getHour());
         System.out.println("4532: минут с начала часа = " + new Time(4532).getMinutesFromHourStart());
@@ -170,7 +171,6 @@ public class Main {
             int h = readInt("Введите часы (0..23): ", 0, 23);
             int m = readInt("Введите минуты (0..59): ", 0, 59);
             int s = readInt("Введите секунды (0..59): ", 0, 59);
-
             System.out.println("Введённое время: " + new Time(h, m, s));
         }
     }
