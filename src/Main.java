@@ -54,7 +54,7 @@ public class Main {
     }
 
     private static void printMenu() {
-        System.out.println("\n=== Лабораторная №1 ===");
+        System.out.println("\n=== Лабораторная №2 ===");
         System.out.println("1. Задание 1.1 — Имена");
         System.out.println("2. Задание 1.2 — Время");
         System.out.println("3. Задание 2 — Сотрудники и отделы");
