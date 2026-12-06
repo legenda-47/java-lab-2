@@ -1,0 +1,15 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+*.iws
+*.ipr
+
+# Compiled output
+out/
+target/
+build/
+*.class
+
+# OS
+.DS_Store
+Thumbs.db
