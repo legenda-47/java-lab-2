@@ -82,6 +82,24 @@ public class Main {
         System.out.println(cleopatra);
         System.out.println(pushkin);
         System.out.println(mayakovsky);
+
+        System.out.print("\nХотите ввести своё имя? (y/n): ");
+        String answer = SCANNER.nextLine().trim();
+
+        if (answer.equalsIgnoreCase("y") || answer.equalsIgnoreCase("yes")
+                || answer.equalsIgnoreCase("д") || answer.equalsIgnoreCase("да")) {
+
+            System.out.println("Введите данные (пустое поле — пропустить):");
+
+            String lastName = readNamePart("Фамилия: ");
+            String firstName = readNamePart("Имя: ");
+            String patronymic = readNamePart("Отчество: ");
+
+            Name custom = new Name(lastName, firstName, patronymic);
+            System.out.println("Ваше имя: " + custom);
+        } else {
+            System.out.println("Ручной ввод пропущен.");
+        }
     }
 
     private static void demoTimeBasic(boolean askInput) {
@@ -195,5 +213,39 @@ public class Main {
                 System.out.println("Ошибка: введите целое число.");
             }
         }
+    }
+
+    private static String readNamePart(String prompt) {
+        while (true) {
+            System.out.print(prompt);
+            String line = SCANNER.nextLine().trim();
+
+            if (line.isEmpty()) {
+                return null;
+            }
+
+            if (isValidNamePart(line)) {
+                return line;
+            }
+
+            System.out.println(
+                    "Ошибка: допускаются только буквы (и дефис для составных имён)."
+            );
+        }
+    }
+
+    private static boolean isValidNamePart(String value) {
+        for (char c : value.toCharArray()) {
+            if (!Character.isLetter(c) && c != '-') {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static String readOptionalString(String prompt) {
+        System.out.print(prompt);
+        String line = SCANNER.nextLine().trim();
+        return line.isEmpty() ? null : line;
     }
 }
